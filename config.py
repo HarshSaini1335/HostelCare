@@ -1,12 +1,3 @@
-# DB_CONFIG = {
-#     "host": "localhost",
-#     "user": "root",
-#     "password": "Harsh@_8961",
-#     "database": "hostelcare"
-# }
-
-# SECRET_KEY = "hostelcare-secret-key-change-later"
-
 import os
 from dotenv import load_dotenv
 
