@@ -5,77 +5,107 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - Create Staff</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="create-staff-page">
 
-    <h1>HostelCare</h1>
-    <h2>Create Staff Account</h2>
+    <nav class="admin-navbar">
+        <div class="admin-nav-content">
+            <a href="{{ url_for('admin_dashboard') }}" class="logo">HostelCare</a>
+            <a href="{{ url_for('admin_dashboard') }}" class="admin-back-link">
+                ← Admin Dashboard
+            </a>
+        </div>
+    </nav>
 
-    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+    <main class="create-staff-main">
 
-    <hr>
+        <div class="create-staff-heading">
+            <span class="create-staff-label">STAFF MANAGEMENT</span>
+            <h1>Create Staff Account</h1>
+            <p>Add a new staff member to your hostel management team.</p>
+        </div>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            {% for category, message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
+        <div class="create-staff-card">
 
-    <form method="POST">
+            <div class="create-staff-card-heading">
+                <div class="create-staff-icon">+</div>
+                <div>
+                    <h2>Staff Information</h2>
+                    <p>Enter the details below to create an account.</p>
+                </div>
+            </div>
 
-        <label for="full_name">Full Name:</label>
-        <br><br>
-        <input type="text" name="full_name" id="full_name" required>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="create-staff-flash {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-        <br><br>
+            <form method="POST" class="create-staff-form">
 
-        <label for="email">Email:</label>
-        <br><br>
-        <input type="email" name="email" id="email" required>
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" name="full_name" id="full_name"
+                           placeholder="Enter staff full name" required>
+                </div>
 
-        <br><br>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" name="email" id="email"
+                           placeholder="Enter email address" required>
+                </div>
 
-        <label for="password">Password:</label>
-        <br><br>
-        <input type="password" name="password" id="password" required>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password"
+                           placeholder="Create staff password" required>
+                </div>
 
-        <br><br>
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select name="department" id="department" required>
+                        <option value="">Select Department</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Cleaning">Cleaning</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Wi-Fi">Wi-Fi</option>
+                    </select>
+                </div>
 
-        <label for="department">Department:</label>
-        <br><br>
+                <div class="form-group">
+                    <label for="hostel_id">Select Hostel</label>
+                    <select name="hostel_id" id="hostel_id" required>
+                        <option value="">Select Hostel</option>
 
-        <select name="department" id="department" required>
-            <option value="">Select Department</option>
-            <option value="Electricity">Electricity</option>
-            <option value="Plumbing">Plumbing</option>
-            <option value="Cleaning">Cleaning</option>
-            <option value="Maintenance">Maintenance</option>
-            <option value="Wi-Fi">Wi-Fi</option>
-        </select>
+                        {% for hostel in hostels %}
+                            <option value="{{ hostel.hostel_id }}">
+                                {{ hostel.hostel_name }}
+                            </option>
+                        {% endfor %}
 
-        <br><br>
+                    </select>
+                </div>
 
-        <label for="hostel_id">Select Hostel:</label>
-        <br><br>
+                <button type="submit" class="create-staff-submit">
+                    Create Staff Account →
+                </button>
 
-        <select name="hostel_id" id="hostel_id" required>
-            <option value="">Select Hostel</option>
+            </form>
 
-            {% for hostel in hostels %}
-                <option value="{{ hostel.hostel_id }}">
-                    {{ hostel.hostel_name }}
-                </option>
-            {% endfor %}
+        </div>
 
-        </select>
+        <p class="create-staff-footer">
+            © 2026 HostelCare. All rights reserved.
+        </p>
 
-        <br><br>
-
-        <button type="submit">Create Staff Account</button>
-
-    </form>
+    </main>
 
 </body>
 </html>

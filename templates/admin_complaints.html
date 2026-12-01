@@ -1,130 +1,222 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Complaints - HostelCare</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
 
-    <h1>HostelCare</h1>
-    <h2>All Student Complaints</h2>
+<body class="admin-page">
 
-    <a href="{{ url_for('admin_dashboard') }}">
-        Back to Admin Dashboard
-    </a>
+    <!-- NAVBAR -->
+    <header class="admin-navbar">
+        <div class="container admin-nav-content">
+            <a href="/" class="logo">Hostel<span>Care</span></a>
 
-    <hr>
+            <div class="admin-nav-right">
+                <span>Administrator</span>
+                <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </header>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+    <main class="container complaints-main">
 
-    {% if complaints %}
+        <!-- PAGE HEADING -->
+        <div class="complaints-heading">
+            <div>
+                <span class="admin-label">ADMIN PANEL</span>
+                <h1>Complaint Management</h1>
+                <p>View, assign and manage all student complaints.</p>
+            </div>
 
-    <table border="1" cellpadding="8">
+            <a href="{{ url_for('admin_dashboard') }}" class="back-dashboard-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
 
-        <tr>
-            <th>Tracking ID</th>
-            <th>Student Name</th>
-            <th>Enrollment No</th>
-            <th>Category</th>
-            <th>Title</th>
-            <th>Priority</th>
-            <th>Current Status</th>
-            <th>Submitted On</th>
-            <th>Assign Staff</th>
-            <th>Update Status</th>
-        </tr>
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="complaint-flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
 
-        {% for complaint in complaints %}
+        <!-- COMPLAINT TABLE -->
+        <section class="complaints-table-card">
 
-        <tr>
-            <td>{{ complaint.tracking_code }}</td>
-            <td>{{ complaint.full_name }}</td>
-            <td>{{ complaint.enrollment_no }}</td>
-            <td>{{ complaint.category_name }}</td>
-            <td>{{ complaint.title }}</td>
-            <td>{{ complaint.priority }}</td>
-            <td>{{ complaint.status }}</td>
-            <td>{{ complaint.created_at }}</td>
+            <div class="table-heading">
+                <div>
+                    <h2>All Student Complaints</h2>
+                    <p>Manage complaint assignments and status updates.</p>
+                </div>
+            </div>
 
-            <td>
-                <form method="POST"
-                    action="{{ url_for('assign_complaint',
-                    complaint_id=complaint.complaint_id) }}">
+            {% if complaints %}
 
-                    <select name="staff_id" required>
-                        <option value="">Select Staff</option>
+            <div class="table-responsive">
 
-                        {% for staff in staff_list %}
-                        <option value="{{ staff.staff_id }}"
-                            {% if complaint.staff_id == staff.staff_id %}selected{% endif %}>
-                            {{ staff.full_name }} ({{ staff.department }})
-                        </option>
+                <table class="complaints-table">
+
+                    <thead>
+                        <tr>
+                            <th>Tracking ID</th>
+                            <th>Student Details</th>
+                            <th>Category & Title</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Submitted On</th>
+                            <th>Assign Staff</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                        <tr>
+
+                            <td>
+                                <span class="tracking-code">
+                                    {{ complaint.tracking_code }}
+                                </span>
+                                <small>ID: {{ complaint.complaint_id }}</small>
+                            </td>
+
+                            <td>
+                                <strong>{{ complaint.full_name }}</strong>
+                                <small>{{ complaint.enrollment_no }}</small>
+                            </td>
+
+                            <td>
+                                <strong>{{ complaint.category_name }}</strong>
+                                <small>{{ complaint.title }}</small>
+                            </td>
+
+                            <td>
+                                <span class="priority-badge
+                                    {% if complaint.priority == 'High' %}priority-high
+                                    {% elif complaint.priority == 'Medium' %}priority-medium
+                                    {% else %}priority-low{% endif %}">
+                                    {{ complaint.priority }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="status-badge
+                                    {% if complaint.status == 'Pending' %}status-pending
+                                    {% elif complaint.status == 'In Progress' %}status-progress
+                                    {% elif complaint.status == 'Resolved' %}status-resolved
+                                    {% else %}status-closed{% endif %}">
+                                    {{ complaint.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ complaint.created_at }}
+                            </td>
+
+                            <!-- ASSIGN STAFF -->
+                            <td>
+                                <form method="POST"
+                                    action="{{ url_for('assign_complaint',
+                                    complaint_id=complaint.complaint_id) }}"
+                                    class="table-action-form">
+
+                                    <select name="staff_id" required>
+                                        <option value="">Select Staff</option>
+
+                                        {% for staff in staff_list %}
+                                        <option value="{{ staff.staff_id }}"
+                                            {% if complaint.staff_id == staff.staff_id %}selected{% endif %}>
+                                            {{ staff.full_name }} ({{ staff.department }})
+                                        </option>
+                                        {% endfor %}
+
+                                    </select>
+
+                                    <button type="submit" class="assign-btn">
+                                        Assign Staff
+                                    </button>
+
+                                </form>
+                            </td>
+
+                            <!-- UPDATE STATUS -->
+                            <td>
+                                <form method="POST"
+                                    action="{{ url_for('update_complaint_status',
+                                    complaint_id=complaint.complaint_id) }}"
+                                    class="table-action-form">
+
+                                    <select name="status" required>
+
+                                        <option value="Pending"
+                                            {% if complaint.status == 'Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="In Progress"
+                                            {% if complaint.status == 'In Progress' %}selected{% endif %}>
+                                            In Progress
+                                        </option>
+
+                                        <option value="Resolved"
+                                            {% if complaint.status == 'Resolved' %}selected{% endif %}>
+                                            Resolved
+                                        </option>
+
+                                        <option value="Closed"
+                                            {% if complaint.status == 'Closed' %}selected{% endif %}>
+                                            Closed
+                                        </option>
+
+                                    </select>
+
+                                    <textarea name="remarks"
+                                        placeholder="Enter remarks (optional)"></textarea>
+
+                                    <button type="submit" class="update-status-btn">
+                                        Update Status
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+
                         {% endfor %}
 
-                    </select>
+                    </tbody>
 
-                    <br><br>
+                </table>
 
-                    <button type="submit">Assign Staff</button>
+            </div>
 
-                </form>
-            </td>
+            {% else %}
 
-            <td>
-                <form method="POST"
-                    action="{{ url_for('update_complaint_status',
-                    complaint_id=complaint.complaint_id) }}">
+                <div class="empty-complaints">
+                    <div>📋</div>
+                    <h3>No Complaints Found</h3>
+                    <p>There are currently no student complaints to display.</p>
+                </div>
 
-                    <select name="status" required>
-                        <option value="Pending"
-                            {% if complaint.status == 'Pending' %}selected{% endif %}>
-                            Pending
-                        </option>
+            {% endif %}
 
-                        <option value="In Progress"
-                            {% if complaint.status == 'In Progress' %}selected{% endif %}>
-                            In Progress
-                        </option>
+        </section>
 
-                        <option value="Resolved"
-                            {% if complaint.status == 'Resolved' %}selected{% endif %}>
-                            Resolved
-                        </option>
+    </main>
 
-                        <option value="Closed"
-                            {% if complaint.status == 'Closed' %}selected{% endif %}>
-                            Closed
-                        </option>
-                    </select>
-
-                    <br><br>
-
-                    <textarea name="remarks"
-                        placeholder="Enter remarks (optional)"></textarea>
-
-                    <br><br>
-
-                    <button type="submit">Update Status</button>
-
-                </form>
-            </td>
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-    {% else %}
-
-        <p>No complaints found.</p>
-
-    {% endif %}
+    <footer class="admin-footer">
+        © 2026 HostelCare. All Rights Reserved.
+    </footer>
 
 </body>
 </html>

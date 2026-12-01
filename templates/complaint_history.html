@@ -5,55 +5,134 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - Complaint History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="complaint-history-page">
 
-    <h1>HostelCare</h1>
-    <h2>Complaint Status History</h2>
+    <nav class="student-navbar">
+        <div class="student-nav-content">
+            <a href="{{ url_for('dashboard') }}" class="logo">HostelCare</a>
+            <a href="{{ url_for('my_complaints') }}" class="admin-back-link">
+                ← My Complaints
+            </a>
+        </div>
+    </nav>
 
-    <a href="{{ url_for('my_complaints') }}">Back to My Complaints</a>
+    <main class="complaint-history-main">
 
-    <hr>
+        <div class="complaint-history-heading">
+            <span class="create-staff-label">COMPLAINT TRACKING</span>
+            <h1>Complaint Status History</h1>
+            <p>Follow the progress and updates of your complaint.</p>
+        </div>
 
-    <h3>Complaint Details</h3>
+        <section class="history-details-card">
 
-    <p><strong>Tracking ID:</strong> {{ complaint.tracking_code }}</p>
-    <p><strong>Title:</strong> {{ complaint.title }}</p>
-    <p><strong>Current Status:</strong> {{ complaint.status }}</p>
-    <p><strong>Submitted On:</strong> {{ complaint.created_at }}</p>
+            <div class="history-card-heading">
+                <div class="history-detail-icon">📋</div>
+                <div>
+                    <h2>Complaint Details</h2>
+                    <p>Information about your submitted complaint</p>
+                </div>
+            </div>
 
-    <hr>
+            <div class="history-details-grid">
 
-    <h3>Status Updates</h3>
+                <div class="history-detail-item">
+                    <span>Tracking ID</span>
+                    <strong class="history-tracking-code">
+                        {{ complaint.tracking_code }}
+                    </strong>
+                </div>
 
-    {% if updates %}
+                <div class="history-detail-item">
+                    <span>Complaint Title</span>
+                    <strong>{{ complaint.title }}</strong>
+                </div>
 
-        <table border="1" cellpadding="10">
-            <tr>
-                <th>Updated By</th>
-                <th>Old Status</th>
-                <th>New Status</th>
-                <th>Remarks</th>
-                <th>Updated On</th>
-            </tr>
+                <div class="history-detail-item">
+                    <span>Current Status</span>
+                    <strong class="history-current-status">
+                        {{ complaint.status }}
+                    </strong>
+                </div>
 
-            {% for update in updates %}
-            <tr>
-                <td>{{ update.updated_by_role }}</td>
-                <td>{{ update.old_status }}</td>
-                <td>{{ update.new_status }}</td>
-                <td>{{ update.remarks or 'No remarks' }}</td>
-                <td>{{ update.updated_at }}</td>
-            </tr>
-            {% endfor %}
+                <div class="history-detail-item">
+                    <span>Submitted On</span>
+                    <strong>{{ complaint.created_at }}</strong>
+                </div>
 
-        </table>
+            </div>
 
-    {% else %}
+        </section>
 
-        <p>No status updates available yet.</p>
+        <section class="history-updates-section">
 
-    {% endif %}
+            <div class="history-updates-heading">
+                <h2>Status Updates</h2>
+                <p>All recorded changes to your complaint status.</p>
+            </div>
+
+            {% if updates %}
+
+                <div class="history-table-card">
+                    <div class="history-table-scroll">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Updated By</th>
+                                    <th>Old Status</th>
+                                    <th>New Status</th>
+                                    <th>Remarks</th>
+                                    <th>Updated On</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for update in updates %}
+                                <tr>
+                                    <td>
+                                        <span class="history-role-badge">
+                                            {{ update.updated_by_role }}
+                                        </span>
+                                    </td>
+
+                                    <td>{{ update.old_status }}</td>
+
+                                    <td>
+                                        <strong class="history-new-status">
+                                            {{ update.new_status }}
+                                        </strong>
+                                    </td>
+
+                                    <td>{{ update.remarks or 'No remarks' }}</td>
+
+                                    <td>{{ update.updated_at }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            {% else %}
+
+                <div class="history-empty">
+                    <div class="history-empty-icon">🕒</div>
+                    <h3>No Status Updates Yet</h3>
+                    <p>No status updates are available for this complaint yet.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <footer class="complaint-history-footer">
+            © 2026 HostelCare. All rights reserved.
+        </footer>
+
+    </main>
 
 </body>
 </html>

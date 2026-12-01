@@ -23,8 +23,7 @@ bcrypt = Bcrypt(app)
 # HOME ROUTE
 @app.route('/')
 def home():
-    return redirect(url_for('login'))
-
+    return render_template('index.html')
 
 # STUDENT REGISTRATION
 @app.route('/register', methods=['GET', 'POST'])
@@ -739,6 +738,72 @@ def admin_dashboard():
         in_progress_complaints=in_progress_complaints,
         resolved_complaints=resolved_complaints
     )
+
+    
+# CREATE ADMIN ROUTE
+@app.route('/create-admin', methods=['GET', 'POST'])
+def create_admin():
+
+    if 'admin_id' not in session:
+        return redirect(url_for('admin_login'))
+
+    if request.method == 'POST':
+
+        full_name = request.form.get('full_name', '').strip()
+        email = request.form.get('email', '').strip()
+        password = request.form.get('password', '')
+
+        if not full_name or not email or not password:
+            flash("Please fill all fields.", "error")
+            return render_template('create_admin.html')
+
+        if len(password) < 8:
+            flash("Password must be at least 8 characters.", "error")
+            return render_template('create_admin.html')
+
+        connection = get_db_connection()
+
+        if connection is None:
+            flash("Database connection failed.", "error")
+            return render_template('create_admin.html')
+
+        cursor = connection.cursor(dictionary=True)
+
+        try:
+            cursor.execute(
+                "SELECT admin_id FROM admins WHERE email = %s",
+                (email,)
+            )
+
+            existing_admin = cursor.fetchone()
+
+            if existing_admin:
+                flash("An admin with this email already exists.", "error")
+                return render_template('create_admin.html')
+
+            password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
+
+            cursor.execute("""
+                INSERT INTO admins (full_name, email, password_hash)
+                VALUES (%s, %s, %s)
+            """, (full_name, email, password_hash))
+
+            connection.commit()
+
+            flash("New admin created successfully!", "success")
+            return redirect(url_for('create_admin'))
+
+        except Exception as error:
+            connection.rollback()
+            print("CREATE ADMIN ERROR:", error)
+            flash("Something went wrong while creating admin.", "error")
+
+        finally:
+            cursor.close()
+            connection.close()
+
+    return render_template('create_admin.html')
+
 
 # ADMIN VIEW ALL COMPLAINTS
 

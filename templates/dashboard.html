@@ -1,48 +1,115 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - Student Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-<body>
+<body class="student-dashboard-page">
 
-    <h1>HostelCare</h1>
-    <h2>Student Dashboard</h2>
+    <nav class="student-navbar">
+        <div class="student-nav-content">
+            <a href="{{ url_for('home') }}" class="logo">HostelCare</a>
+            <a href="{{ url_for('logout') }}" class="student-logout-btn">Logout ↗</a>
+        </div>
+    </nav>
 
-    <h3>Welcome, {{ student.full_name }}!</h3>
+    <main class="student-dashboard-main">
 
-    <h2>My Profile</h2>
+        <section class="student-welcome">
+            <div>
+                <span class="student-dashboard-label">STUDENT PORTAL</span>
+                <h1>Welcome, {{ student.full_name }}!</h1>
+                <p>Manage your hostel services and stay updated.</p>
+            </div>
+            <div class="student-welcome-icon">👋</div>
+        </section>
 
-    <p><strong>Name:</strong> {{ student.full_name }}</p>
-    <p><strong>Enrollment:</strong> {{ student.enrollment_no }}</p>
-    <p><strong>Email:</strong> {{ student.email }}</p>
-    <p><strong>Room ID:</strong> {{ student.room_id or 'Not Assigned' }}</p>
+        <section class="student-profile-card">
 
-    <hr>
+            <div class="student-section-heading">
+                <div class="student-section-icon">👤</div>
+                <div>
+                    <h2>My Profile</h2>
+                    <p>Your personal and hostel information</p>
+                </div>
+            </div>
 
-    <h2>Student Services</h2>
+            <div class="student-profile-grid">
 
-    <h3>1. Submit Maintenance Complaint</h3>
-    <a href="{{ url_for('complaint') }}">
-        Submit Complaint
-    </a>
+                <div class="student-profile-item">
+                    <span>Full Name</span>
+                    <strong>{{ student.full_name }}</strong>
+                </div>
 
-    <h3>2. View My Complaints</h3>
-    <a href="{{ url_for('my_complaints') }}">View My Complaints</a>
+                <div class="student-profile-item">
+                    <span>Enrollment Number</span>
+                    <strong>{{ student.enrollment_no }}</strong>
+                </div>
 
-    <h3>3. Track Complaint Status</h3>
+                <div class="student-profile-item">
+                    <span>Email Address</span>
+                    <strong>{{ student.email }}</strong>
+                </div>
 
-<a href="{{ url_for('my_complaints') }}">
-    Track My Complaints
-</a>
+                <div class="student-profile-item">
+                    <span>Room ID</span>
+                    <strong>{{ student.room_id or 'Not Assigned' }}</strong>
+                </div>
 
-    <br><br>
+            </div>
 
-    <a href="{{ url_for('logout') }}">Logout</a>
+        </section>
+
+        <section class="student-services-section">
+
+            <div class="student-services-heading">
+                <h2>Student Services</h2>
+                <p>Choose a service to manage your hostel requests.</p>
+            </div>
+
+            <div class="student-services-grid">
+
+                <div class="student-service-card">
+                    <div class="student-service-icon">🛠️</div>
+                    <h3>Submit Complaint</h3>
+                    <p>Report electricity, plumbing, cleaning or other maintenance issues.</p>
+                    <a href="{{ url_for('complaint') }}" class="student-service-link">
+                        Submit Complaint →
+                    </a>
+                </div>
+
+                <div class="student-service-card">
+                    <div class="student-service-icon">📋</div>
+                    <h3>My Complaints</h3>
+                    <p>View all your submitted maintenance complaints in one place.</p>
+                    <a href="{{ url_for('my_complaints') }}" class="student-service-link">
+                        View Complaints →
+                    </a>
+                </div>
+
+                <div class="student-service-card">
+                    <div class="student-service-icon">📊</div>
+                    <h3>Track Status</h3>
+                    <p>Check the latest status and progress of your complaints.</p>
+                    <a href="{{ url_for('my_complaints') }}" class="student-service-link">
+                        Track Complaints →
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="student-dashboard-footer">
+            © 2026 HostelCare. All rights reserved.
+        </footer>
+
+    </main>
 
 </body>
-
 </html>

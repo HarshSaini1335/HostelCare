@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare | Smart Hostel Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="/" class="logo">
+                Hostel<span>Care</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <a href="{{ url_for('login') }}" class="nav-btn">
+                Student Login
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+
+                <span class="tagline">SMART HOSTEL MANAGEMENT SYSTEM</span>
+
+                <h1>
+                    Your Hostel,<br>
+                    Your Comfort,<br>
+                    <span>Our Responsibility.</span>
+                </h1>
+
+                <p>
+                    HostelCare makes hostel life easier.
+                    Submit complaints, track their progress
+                    and stay connected with hostel management
+                    through one simple platform.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="{{ url_for('login') }}" class="primary-btn">
+                        Get Started →
+                    </a>
+
+                    <a href="#features" class="secondary-btn">
+                        Explore Features
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-card">
+
+                <div class="card-icon">🏠</div>
+
+                <h2>Welcome to HostelCare</h2>
+
+                <p>Your digital hostel assistance platform.</p>
+
+                <div class="mini-card">
+                    <span>📝</span>
+                    <div>
+                        <h4>Easy Complaints</h4>
+                        <small>Submit issues anytime</small>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <span>📊</span>
+                    <div>
+                        <h4>Track Progress</h4>
+                        <small>Stay updated on complaints</small>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <span>⭐</span>
+                    <div>
+                        <h4>Share Feedback</h4>
+                        <small>Help improve hostel services</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span>WHAT WE OFFER</span>
+                <h2>Everything You Need in One Place</h2>
+                <p>Simple tools for a better hostel experience.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Submit Complaints</h3>
+                    <p>Report hostel-related problems easily through the platform.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Track Complaints</h3>
+                    <p>Check the status and progress of your submitted complaints.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Give Feedback</h3>
+                    <p>Share your experience and help improve hostel facilities.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <div class="container about-content">
+
+            <div>
+                <span class="about-label">ABOUT HOSTELCARE</span>
+                <h2>Making Hostel Management Smarter</h2>
+            </div>
+
+            <p>
+                HostelCare is designed to simplify communication
+                between students, hostel staff and administrators.
+                Our goal is to make complaint management more
+                organized, transparent and efficient.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <h3>Hostel<span>Care</span></h3>
+            <p>Making hostel life better, one solution at a time.</p>
+            <small>© 2026 HostelCare. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+</body>
+</html>

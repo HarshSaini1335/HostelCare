@@ -5,70 +5,137 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - My Complaints</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="my-complaints-page">
 
-    <h1>HostelCare</h1>
-    <h2>My Complaints</h2>
+    <nav class="student-navbar">
+        <div class="student-nav-content">
+            <a href="{{ url_for('dashboard') }}" class="logo">HostelCare</a>
+            <a href="{{ url_for('dashboard') }}" class="admin-back-link">
+                ← Student Dashboard
+            </a>
+        </div>
+    </nav>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+    <main class="my-complaints-main">
 
-    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        <div class="my-complaints-heading">
+            <span class="create-staff-label">STUDENT PORTAL</span>
+            <h1>My Complaints</h1>
+            <p>Track and manage all your submitted maintenance complaints.</p>
+        </div>
 
-    <hr>
-
-    {% if complaints %}
-
-        <table border="1" cellpadding="10">
-            <tr>
-                <th>Tracking ID</th>
-                <th>Category</th>
-                <th>Title</th>
-                <th>Priority</th>
-                <th>Status</th>
-                <th>Submitted On</th>
-                <th>History</th>
-                <th>Feedback</th>
-            </tr>
-
-            {% for complaint in complaints %}
-            <tr>
-                <td>{{ complaint.tracking_code }}</td>
-                <td>{{ complaint.category_name }}</td>
-                <td>{{ complaint.title }}</td>
-                <td>{{ complaint.priority }}</td>
-                <td>{{ complaint.status }}</td>
-                <td>{{ complaint.created_at }}</td>
-
-                <td>
-                    <a href="{{ url_for('complaint_history', complaint_id=complaint.complaint_id) }}">
-                        View History
-                    </a>
-                </td>
-
-                <td>
-                    {% if complaint.status == 'Resolved' %}
-                        <a href="{{ url_for('submit_feedback', complaint_id=complaint.complaint_id) }}">
-                            Submit Feedback
-                        </a>
-                    {% else %}
-                        Not Available
-                    {% endif %}
-                </td>
-            </tr>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="my-complaints-flash {{ category }}">
+                    {{ message }}
+                </div>
             {% endfor %}
+        {% endwith %}
 
-        </table>
+        <div class="my-complaints-toolbar">
+            <h2>Complaint Records</h2>
+            <a href="{{ url_for('complaint') }}" class="new-complaint-btn">
+                + New Complaint
+            </a>
+        </div>
 
-    {% else %}
+        {% if complaints %}
 
-        <p>You have not submitted any complaints yet.</p>
+            <div class="my-complaints-table-card">
+                <div class="my-complaints-table-scroll">
+                    <table class="my-complaints-table">
+                        <thead>
+                            <tr>
+                                <th>Tracking ID</th>
+                                <th>Category</th>
+                                <th>Title</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Submitted On</th>
+                                <th>History</th>
+                                <th>Feedback</th>
+                            </tr>
+                        </thead>
 
-    {% endif %}
+                        <tbody>
+                            {% for complaint in complaints %}
+                            <tr>
+                                <td>
+                                    <strong class="student-tracking-code">
+                                        {{ complaint.tracking_code }}
+                                    </strong>
+                                </td>
+
+                                <td>{{ complaint.category_name }}</td>
+                                <td>{{ complaint.title }}</td>
+
+                                <td>
+                                    <span class="student-priority-badge
+                                        priority-{{ complaint.priority|lower }}">
+                                        {{ complaint.priority }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="student-status-badge
+                                        {% if complaint.status == 'Pending' %}status-pending
+                                        {% elif complaint.status == 'In Progress' %}status-progress
+                                        {% elif complaint.status == 'Resolved' %}status-resolved
+                                        {% elif complaint.status == 'Closed' %}status-closed
+                                        {% endif %}">
+                                        {{ complaint.status }}
+                                    </span>
+                                </td>
+
+                                <td>{{ complaint.created_at }}</td>
+
+                                <td>
+                                    <a class="student-table-link"
+                                       href="{{ url_for('complaint_history', complaint_id=complaint.complaint_id) }}">
+                                        View History
+                                    </a>
+                                </td>
+
+                                <td>
+                                    {% if complaint.status == 'Resolved' %}
+                                        <a class="student-feedback-link"
+                                           href="{{ url_for('submit_feedback', complaint_id=complaint.complaint_id) }}">
+                                            Submit Feedback
+                                        </a>
+                                    {% else %}
+                                        <span class="feedback-unavailable">
+                                            Not Available
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="my-complaints-empty">
+                <div class="my-complaints-empty-icon">📋</div>
+                <h2>No Complaints Yet</h2>
+                <p>You have not submitted any complaints yet.</p>
+                <a href="{{ url_for('complaint') }}" class="new-complaint-btn">
+                    Submit Your First Complaint
+                </a>
+            </div>
+
+        {% endif %}
+
+        <footer class="my-complaints-footer">
+            © 2026 HostelCare. All rights reserved.
+        </footer>
+
+    </main>
 
 </body>
 </html>

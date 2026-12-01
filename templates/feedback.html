@@ -5,58 +5,104 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - Student Feedback</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="feedback-page">
 
-    <h1>HostelCare</h1>
-    <h2>Submit Feedback</h2>
+    <nav class="student-navbar">
+        <div class="student-nav-content">
+            <a href="{{ url_for('dashboard') }}" class="logo">HostelCare</a>
+            <a href="{{ url_for('my_complaints') }}" class="admin-back-link">
+                ← My Complaints
+            </a>
+        </div>
+    </nav>
 
-    <a href="{{ url_for('my_complaints') }}">Back to My Complaints</a>
+    <main class="feedback-main">
 
-    <hr>
+        <div class="feedback-heading">
+            <span class="create-staff-label">YOUR EXPERIENCE MATTERS</span>
+            <h1>Share Your Feedback</h1>
+            <p>Your feedback helps us improve hostel services.</p>
+        </div>
 
-    <h3>Complaint Details</h3>
+        <section class="feedback-details-card">
+            <h2>Complaint Details</h2>
 
-    <p><strong>Tracking ID:</strong> {{ complaint.tracking_code }}</p>
-    <p><strong>Title:</strong> {{ complaint.title }}</p>
-    <p><strong>Status:</strong> {{ complaint.status }}</p>
+            <div class="feedback-details-grid">
 
-    <hr>
+                <div class="feedback-detail-item">
+                    <span>Tracking ID</span>
+                    <strong class="feedback-tracking">
+                        {{ complaint.tracking_code }}
+                    </strong>
+                </div>
 
-    <h3>Share Your Feedback</h3>
+                <div class="feedback-detail-item">
+                    <span>Complaint Title</span>
+                    <strong>{{ complaint.title }}</strong>
+                </div>
 
-    <form method="POST">
+                <div class="feedback-detail-item">
+                    <span>Current Status</span>
+                    <strong class="feedback-status">
+                        {{ complaint.status }}
+                    </strong>
+                </div>
 
-        <label for="rating">Select Rating:</label>
-        <br><br>
+            </div>
+        </section>
 
-        <select name="rating" id="rating" required>
-            <option value="">Select Rating</option>
-            <option value="1">1 - Poor</option>
-            <option value="2">2 - Fair</option>
-            <option value="3">3 - Good</option>
-            <option value="4">4 - Very Good</option>
-            <option value="5">5 - Excellent</option>
-        </select>
+        <section class="feedback-form-card">
 
-        <br><br>
+            <div class="feedback-form-heading">
+                <div class="feedback-icon">⭐</div>
+                <div>
+                    <h2>Rate Our Service</h2>
+                    <p>Tell us about your complaint resolution experience.</p>
+                </div>
+            </div>
 
-        <label for="comments">Your Comments:</label>
-        <br><br>
+            <form method="POST" class="student-feedback-form">
 
-        <textarea
-            name="comments"
-            id="comments"
-            rows="5"
-            cols="40"
-            placeholder="Write your feedback here..."
-        ></textarea>
+                <div class="form-group">
+                    <label for="rating">Select Your Rating</label>
 
-        <br><br>
+                    <select name="rating" id="rating" required>
+                        <option value="">Select Rating</option>
+                        <option value="1">1 - Poor</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="3">3 - Good</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="5">5 - Excellent</option>
+                    </select>
+                </div>
 
-        <button type="submit">Submit Feedback</button>
+                <div class="form-group">
+                    <label for="comments">Your Comments</label>
 
-    </form>
+                    <textarea
+                        name="comments"
+                        id="comments"
+                        rows="5"
+                        placeholder="Write your feedback here..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="feedback-submit-btn">
+                    Submit Feedback
+                </button>
+
+            </form>
+
+        </section>
+
+        <footer class="feedback-footer">
+            © 2026 HostelCare. All rights reserved.
+        </footer>
+
+    </main>
 
 </body>
 </html>

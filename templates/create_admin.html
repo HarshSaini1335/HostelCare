@@ -1,29 +1,102 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Create Admin</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare - Create Admin</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="create-admin-page">
 
-    <h1>HostelCare - Create Admin</h1>
+    <nav class="student-navbar">
+        <div class="student-nav-content">
+            <a href="{{ url_for('admin_dashboard') }}" class="logo">HostelCare</a>
+            <a href="{{ url_for('admin_dashboard') }}" class="admin-back-link">
+                ← Admin Dashboard
+            </a>
+        </div>
+    </nav>
 
-    <form method="POST">
+    <main class="create-admin-main">
 
-        <label>Full Name</label>
-        <input type="text" name="full_name" required>
-        <br><br>
+        <div class="create-admin-heading">
+            <span class="create-staff-label">ADMINISTRATION</span>
+            <h1>Create New Admin</h1>
+            <p>Add a new administrator to manage HostelCare.</p>
+        </div>
 
-        <label>Email</label>
-        <input type="email" name="email" required>
-        <br><br>
+        <section class="create-admin-card">
 
-        <label>Password</label>
-        <input type="password" name="password" required minlength="8">
-        <br><br>
+            <div class="create-admin-card-heading">
+                <div class="create-admin-icon">👤</div>
+                <div>
+                    <h2>Admin Information</h2>
+                    <p>Enter the details of the new administrator.</p>
+                </div>
+            </div>
 
-        <button type="submit">Create Admin</button>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-    </form>
+            <form method="POST" class="create-admin-form">
+
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email address"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter password"
+                        required
+                        minlength="8"
+                    >
+                    <small>Password must contain at least 8 characters.</small>
+                </div>
+
+                <button type="submit" class="create-admin-submit">
+                    Create Admin
+                </button>
+
+            </form>
+
+        </section>
+
+        <footer class="create-admin-footer">
+            © 2026 HostelCare. All rights reserved.
+        </footer>
+
+    </main>
 
 </body>
 </html>

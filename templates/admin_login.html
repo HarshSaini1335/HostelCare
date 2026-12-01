@@ -1,33 +1,84 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - Admin Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
 
-    <h1>HostelCare</h1>
-    <h2>Admin Login</h2>
+<body class="admin-login-page">
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+    <div class="admin-login-wrapper">
 
-    <form method="POST">
+        <div class="admin-login-brand">
+            <a href="/" class="logo">Hostel<span>Care</span></a>
+            <p>Smart Hostel Management System</p>
+        </div>
 
-        <label>Email:</label>
-        <input type="email" name="email" required>
-        <br><br>
+        <div class="admin-login-card">
 
-        <label>Password:</label>
-        <input type="password" name="password" required>
-        <br><br>
+            <div class="admin-shield">🛡️</div>
 
-        <button type="submit">Login as Admin</button>
+            <span class="admin-badge">ADMINISTRATOR ACCESS</span>
 
-    </form>
+            <h1>Welcome Back!</h1>
+            <p class="admin-login-subtitle">
+                Sign in to manage your hostel system
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="login-message">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <div class="form-group">
+                    <label for="email">Admin Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter admin email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-submit-btn">
+                    Login as Admin →
+                </button>
+
+            </form>
+
+            <div class="admin-security-note">
+                🔒 Secure Administrator Login
+            </div>
+
+            <a href="/" class="back-home">← Back to Home</a>
+
+        </div>
+
+        <p class="login-footer">
+            © 2026 HostelCare. All Rights Reserved.
+        </p>
+
+    </div>
 
 </body>
 </html>

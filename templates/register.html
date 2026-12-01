@@ -1,56 +1,87 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - Student Registration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-        <p>{{ message }}</p>
-    {% endfor %}
-{% endwith %}
+<body class="login-page">
 
-    <h1>HostelCare</h1>
-    <h2>Student Registration</h2>
+    <div class="login-container">
 
-    <form method="POST">
+        <div class="login-brand">
+            <a href="/" class="logo">Hostel<span>Care</span></a>
+            <p>Smart Hostel Management System</p>
+        </div>
 
-        <label>Full Name</label>
-        <input type="text" name="full_name"
-               placeholder="Enter your name" required>
+        <div class="login-card register-card">
 
-        <br><br>
+            <div class="login-icon">📝</div>
 
-        <label>Enrollment Number</label>
-        <input type="text" name="enrollment_no"
-               placeholder="Enter enrollment number" required>
+            <h1>Create Account</h1>
+            <p class="login-subtitle">Register as a HostelCare student</p>
 
-        <br><br>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="login-message">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
 
-        <label>Email</label>
-        <input type="email" name="email"
-               placeholder="Enter email" required>
+            <form method="POST">
 
-        <br><br>
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name"
+                           placeholder="Enter your name" required>
+                </div>
 
-        <label>Password</label>
-        <input type="password" name="password"
-               placeholder="Create password" required>
+                <div class="form-group">
+                    <label for="enrollment_no">Enrollment Number</label>
+                    <input type="text" id="enrollment_no" name="enrollment_no"
+                           placeholder="Enter enrollment number" required>
+                </div>
 
-        <br><br>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter email" required>
+                </div>
 
-        <label>Room ID</label>
-        <input type="number" name="room_id"
-               placeholder="Enter your room ID">
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Create password" required>
+                </div>
 
-        <br><br>
+                <div class="form-group">
+                    <label for="room_id">Room ID</label>
+                    <input type="number" id="room_id" name="room_id"
+                           placeholder="Enter your room ID">
+                </div>
 
-        <button type="submit">Register</button>
+                <button type="submit" class="login-submit-btn">
+                    Create Account
+                </button>
 
-    </form>
+            </form>
+
+            <p class="register-text">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login</a>
+            </p>
+
+            <a href="/" class="back-home">← Back to Home</a>
+
+        </div>
+
+        <p class="login-footer">© 2026 HostelCare. All Rights Reserved.</p>
+
+    </div>
 
 </body>
 </html>

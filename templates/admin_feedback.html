@@ -5,49 +5,119 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - Admin Feedback</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="feedback-page">
 
-    <h1>HostelCare</h1>
-    <h2>Student Feedback Management</h2>
+    <nav class="admin-navbar">
+        <div class="admin-nav-content">
+            <a href="{{ url_for('admin_dashboard') }}" class="logo">
+                HostelCare
+            </a>
 
-    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+            <div class="admin-nav-right">
+                <span>Admin Panel</span>
+                <a href="{{ url_for('admin_dashboard') }}" class="nav-dashboard-btn">
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
 
-    <hr>
+    <main class="feedback-main">
 
-    {% if feedbacks %}
+        <div class="feedback-heading">
+            <div>
+                <span class="feedback-label">ADMINISTRATION</span>
+                <h1>Student Feedback</h1>
+                <p>Review feedback submitted by students.</p>
+            </div>
 
-        <table border="1" cellpadding="10">
+            <a href="{{ url_for('admin_dashboard') }}" class="back-dashboard-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
 
-            <tr>
-                <th>Student Name</th>
-                <th>Enrollment No.</th>
-                <th>Tracking ID</th>
-                <th>Complaint Title</th>
-                <th>Rating</th>
-                <th>Comments</th>
-            </tr>
+        <div class="feedback-summary">
+            <div>
+                <span class="summary-title">Total Feedback</span>
+                <h2>{{ feedbacks|length }}</h2>
+            </div>
+            <div class="summary-icon">★</div>
+        </div>
 
-            {% for feedback in feedbacks %}
+        {% if feedbacks %}
 
-            <tr>
-                <td>{{ feedback.full_name }}</td>
-                <td>{{ feedback.enrollment_no }}</td>
-                <td>{{ feedback.tracking_code }}</td>
-                <td>{{ feedback.title }}</td>
-                <td>{{ feedback.rating }} / 5</td>
-                <td>{{ feedback.comments or 'No comments' }}</td>
-            </tr>
+        <div class="feedback-table-card">
 
-            {% endfor %}
+            <div class="feedback-table-heading">
+                <h2>Feedback Records</h2>
+                <span>{{ feedbacks|length }} submissions</span>
+            </div>
 
-        </table>
+            <div class="table-responsive">
+                <table class="feedback-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Enrollment No.</th>
+                            <th>Tracking ID</th>
+                            <th>Complaint</th>
+                            <th>Rating</th>
+                            <th>Comments</th>
+                        </tr>
+                    </thead>
 
-    {% else %}
+                    <tbody>
+                        {% for feedback in feedbacks %}
+                        <tr>
+                            <td class="feedback-student">
+                                {{ feedback.full_name }}
+                            </td>
 
-        <p>No feedback submitted yet.</p>
+                            <td>{{ feedback.enrollment_no }}</td>
 
-    {% endif %}
+                            <td>
+                                <span class="feedback-tracking">
+                                    {{ feedback.tracking_code }}
+                                </span>
+                            </td>
+
+                            <td>{{ feedback.title }}</td>
+
+                            <td>
+                                <span class="rating-badge">
+                                    ★ {{ feedback.rating }} / 5
+                                </span>
+                            </td>
+
+                            <td class="feedback-comments">
+                                {{ feedback.comments or 'No comments' }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="feedback-empty">
+            <div class="empty-icon">★</div>
+            <h2>No Feedback Yet</h2>
+            <p>Student feedback will appear here once submitted.</p>
+        </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer class="admin-footer">
+        © 2026 HostelCare. All rights reserved.
+    </footer>
 
 </body>
 </html>

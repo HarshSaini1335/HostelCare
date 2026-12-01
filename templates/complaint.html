@@ -1,64 +1,104 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - Submit Complaint</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="complaint-page">
 
-    <h1>HostelCare</h1>
-    <h2>Submit Maintenance Complaint</h2>
+    <nav class="student-navbar">
+        <div class="student-nav-content">
+            <a href="{{ url_for('dashboard') }}" class="logo">HostelCare</a>
+            <a href="{{ url_for('dashboard') }}" class="admin-back-link">
+                ← Student Dashboard
+            </a>
+        </div>
+    </nav>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+    <main class="complaint-main">
 
-    <form method="POST" action="{{ url_for('complaint') }}">
+        <div class="complaint-heading">
+            <span class="create-staff-label">STUDENT SERVICES</span>
+            <h1>Submit Maintenance Complaint</h1>
+            <p>Tell us about your hostel maintenance issue.</p>
+        </div>
 
-        <label>Complaint Category</label>
-        <select name="category_id" required>
-            <option value="">Select Category</option>
-            {% for category in categories %}
-                <option value="{{ category.category_id }}">
-                    {{ category.category_name }}
-                </option>
-            {% endfor %}
-        </select>
+        <div class="complaint-form-card">
 
-        <br><br>
+            <div class="complaint-card-heading">
+                <div class="complaint-card-icon">🛠️</div>
+                <div>
+                    <h2>Complaint Details</h2>
+                    <p>Provide accurate information about your problem.</p>
+                </div>
+            </div>
 
-        <label>Complaint Title</label>
-        <input type="text" name="title"
-               placeholder="Enter complaint title" required>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="complaint-form-flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
 
-        <br><br>
+            <form method="POST" action="{{ url_for('complaint') }}"
+                  class="complaint-submit-form">
 
-        <label>Description</label>
-        <textarea name="description"
-                  placeholder="Describe your problem"
-                  required></textarea>
+                <div class="form-group">
+                    <label for="category_id">Complaint Category</label>
+                    <select name="category_id" id="category_id" required>
+                        <option value="">Select Category</option>
+                        {% for category in categories %}
+                            <option value="{{ category.category_id }}">
+                                {{ category.category_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-        <br><br>
+                <div class="form-group">
+                    <label for="title">Complaint Title</label>
+                    <input type="text" name="title" id="title"
+                           placeholder="Enter complaint title" required>
+                </div>
 
-        <label>Priority</label>
-        <select name="priority" required>
-            <option value="Low">Low</option>
-            <option value="Medium" selected>Medium</option>
-            <option value="High">High</option>
-        </select>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea name="description" id="description"
+                              rows="5"
+                              placeholder="Describe your problem in detail..."
+                              required></textarea>
+                </div>
 
-        <br><br>
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <select name="priority" id="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                    <small class="complaint-field-help">
+                        Choose the priority according to the urgency of your issue.
+                    </small>
+                </div>
 
-        <button type="submit">Submit Complaint</button>
+                <button type="submit" class="complaint-submit-btn">
+                    Submit Complaint →
+                </button>
 
-    </form>
+            </form>
 
-    <br>
+        </div>
 
-    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        <p class="complaint-page-footer">
+            © 2026 HostelCare. All rights reserved.
+        </p>
+
+    </main>
 
 </body>
 </html>

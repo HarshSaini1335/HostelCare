@@ -5,41 +5,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostelCare - Staff Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="login-page">
 
-    <h1>HostelCare</h1>
-    <h2>Staff Login</h2>
+    <div class="login-container">
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            {% for category, message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
+        <div class="login-brand">
+            <a href="{{ url_for('home') }}" class="logo">HostelCare</a>
+            <p>Staff Management Portal</p>
+        </div>
 
-    <form method="POST">
+        <div class="login-card">
 
-        <label for="email">Email:</label>
-        <br><br>
-        <input type="email" name="email" id="email" required>
+            <div class="login-icon">✓</div>
 
-        <br><br>
+            <span class="staff-login-label">STAFF PORTAL</span>
+            <h1>Staff Login</h1>
+            <p class="login-subtitle">
+                Sign in to manage your assigned complaints.
+            </p>
 
-        <label for="password">Password:</label>
-        <br><br>
-        <input type="password" name="password" id="password" required>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="staff-login-flash {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-        <br><br>
+            <form method="POST">
 
-        <button type="submit">Login</button>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="Enter your staff email"
+                        required
+                    >
+                </div>
 
-    </form>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
 
-    <br>
+                <button type="submit" class="login-submit-btn">
+                    Login to Dashboard →
+                </button>
 
-    <a href="{{ url_for('login') }}">Student Login</a>
+            </form>
+
+            <div class="staff-login-links">
+                <a href="{{ url_for('login') }}">Student Login</a>
+                <a href="{{ url_for('home') }}">Back to Home</a>
+            </div>
+
+        </div>
+
+        <p class="login-footer">
+            © 2026 HostelCare. All rights reserved.
+        </p>
+
+    </div>
 
 </body>
 </html>
