@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare - Submit Complaint</title>
+</head>
+<body>
+
+    <h1>HostelCare</h1>
+    <h2>Submit Maintenance Complaint</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('complaint') }}">
+
+        <label>Complaint Category</label>
+        <select name="category_id" required>
+            <option value="">Select Category</option>
+            {% for category in categories %}
+                <option value="{{ category.category_id }}">
+                    {{ category.category_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Complaint Title</label>
+        <input type="text" name="title"
+               placeholder="Enter complaint title" required>
+
+        <br><br>
+
+        <label>Description</label>
+        <textarea name="description"
+                  placeholder="Describe your problem"
+                  required></textarea>
+
+        <br><br>
+
+        <label>Priority</label>
+        <select name="priority" required>
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare - Student Dashboard</title>
+</head>
+
+<body>
+
+    <h1>HostelCare</h1>
+    <h2>Student Dashboard</h2>
+
+    <h3>Welcome, {{ student.full_name }}!</h3>
+
+    <h2>My Profile</h2>
+
+    <p><strong>Name:</strong> {{ student.full_name }}</p>
+    <p><strong>Enrollment:</strong> {{ student.enrollment_no }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Room ID:</strong> {{ student.room_id or 'Not Assigned' }}</p>
+
+    <hr>
+
+    <h2>Student Services</h2>
+
+    <h3>1. Submit Maintenance Complaint</h3>
+    <a href="{{ url_for('complaint') }}">
+        Submit Complaint
+    </a>
+
+    <h3>2. View My Complaints</h3>
+    <a href="{{ url_for('my_complaints') }}">View My Complaints</a>
+
+    <h3>3. Track Complaint Status</h3>
+
+<a href="{{ url_for('my_complaints') }}">
+    Track My Complaints
+</a>
+
+    <br><br>
+
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+</body>
+
+</html>

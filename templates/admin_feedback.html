@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare - Admin Feedback</title>
+</head>
+<body>
+
+    <h1>HostelCare</h1>
+    <h2>Student Feedback Management</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+
+    <hr>
+
+    {% if feedbacks %}
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Student Name</th>
+                <th>Enrollment No.</th>
+                <th>Tracking ID</th>
+                <th>Complaint Title</th>
+                <th>Rating</th>
+                <th>Comments</th>
+            </tr>
+
+            {% for feedback in feedbacks %}
+
+            <tr>
+                <td>{{ feedback.full_name }}</td>
+                <td>{{ feedback.enrollment_no }}</td>
+                <td>{{ feedback.tracking_code }}</td>
+                <td>{{ feedback.title }}</td>
+                <td>{{ feedback.rating }} / 5</td>
+                <td>{{ feedback.comments or 'No comments' }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p>No feedback submitted yet.</p>
+
+    {% endif %}
+
+</body>
+</html>

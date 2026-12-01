@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare - Student Feedback</title>
+</head>
+<body>
+
+    <h1>HostelCare</h1>
+    <h2>Submit Feedback</h2>
+
+    <a href="{{ url_for('my_complaints') }}">Back to My Complaints</a>
+
+    <hr>
+
+    <h3>Complaint Details</h3>
+
+    <p><strong>Tracking ID:</strong> {{ complaint.tracking_code }}</p>
+    <p><strong>Title:</strong> {{ complaint.title }}</p>
+    <p><strong>Status:</strong> {{ complaint.status }}</p>
+
+    <hr>
+
+    <h3>Share Your Feedback</h3>
+
+    <form method="POST">
+
+        <label for="rating">Select Rating:</label>
+        <br><br>
+
+        <select name="rating" id="rating" required>
+            <option value="">Select Rating</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Fair</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Very Good</option>
+            <option value="5">5 - Excellent</option>
+        </select>
+
+        <br><br>
+
+        <label for="comments">Your Comments:</label>
+        <br><br>
+
+        <textarea
+            name="comments"
+            id="comments"
+            rows="5"
+            cols="40"
+            placeholder="Write your feedback here..."
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+</body>
+</html>

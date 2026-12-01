@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare - Complaint History</title>
+</head>
+<body>
+
+    <h1>HostelCare</h1>
+    <h2>Complaint Status History</h2>
+
+    <a href="{{ url_for('my_complaints') }}">Back to My Complaints</a>
+
+    <hr>
+
+    <h3>Complaint Details</h3>
+
+    <p><strong>Tracking ID:</strong> {{ complaint.tracking_code }}</p>
+    <p><strong>Title:</strong> {{ complaint.title }}</p>
+    <p><strong>Current Status:</strong> {{ complaint.status }}</p>
+    <p><strong>Submitted On:</strong> {{ complaint.created_at }}</p>
+
+    <hr>
+
+    <h3>Status Updates</h3>
+
+    {% if updates %}
+
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Updated By</th>
+                <th>Old Status</th>
+                <th>New Status</th>
+                <th>Remarks</th>
+                <th>Updated On</th>
+            </tr>
+
+            {% for update in updates %}
+            <tr>
+                <td>{{ update.updated_by_role }}</td>
+                <td>{{ update.old_status }}</td>
+                <td>{{ update.new_status }}</td>
+                <td>{{ update.remarks or 'No remarks' }}</td>
+                <td>{{ update.updated_at }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p>No status updates available yet.</p>
+
+    {% endif %}
+
+</body>
+</html>

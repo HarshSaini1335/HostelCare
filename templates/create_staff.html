@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare - Create Staff</title>
+</head>
+<body>
+
+    <h1>HostelCare</h1>
+    <h2>Create Staff Account</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+
+    <hr>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label for="full_name">Full Name:</label>
+        <br><br>
+        <input type="text" name="full_name" id="full_name" required>
+
+        <br><br>
+
+        <label for="email">Email:</label>
+        <br><br>
+        <input type="email" name="email" id="email" required>
+
+        <br><br>
+
+        <label for="password">Password:</label>
+        <br><br>
+        <input type="password" name="password" id="password" required>
+
+        <br><br>
+
+        <label for="department">Department:</label>
+        <br><br>
+
+        <select name="department" id="department" required>
+            <option value="">Select Department</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Cleaning">Cleaning</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Wi-Fi">Wi-Fi</option>
+        </select>
+
+        <br><br>
+
+        <label for="hostel_id">Select Hostel:</label>
+        <br><br>
+
+        <select name="hostel_id" id="hostel_id" required>
+            <option value="">Select Hostel</option>
+
+            {% for hostel in hostels %}
+                <option value="{{ hostel.hostel_id }}">
+                    {{ hostel.hostel_name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">Create Staff Account</button>
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare Admin Dashboard</title>
+</head>
+<body>
+
+    <h1>HostelCare</h1>
+    <h2>Admin Dashboard</h2>
+
+    <hr>
+
+    <h3>Total Complaints: {{ total_complaints }}</h3>
+
+    <h3>Pending Complaints: {{ pending_complaints }}</h3>
+
+    <h3>In Progress Complaints: {{ in_progress_complaints }}</h3>
+
+    <h3>Resolved Complaints: {{ resolved_complaints }}</h3>
+
+    <hr>
+
+    <h3>Complaint Management</h3>
+
+    <a href="{{ url_for('admin_complaints') }}">
+        View All Complaints
+    </a>
+<hr>
+
+<h3>Feedback Management</h3>
+<a href="{{ url_for('admin_feedback') }}">View Student Feedback</a>
+
+
+    <hr>
+
+    <h3>Staff Management</h3>
+<a href="{{ url_for('create_staff') }}">Create Staff Account</a>
+
+<hr>
+
+    <a href="{{ url_for('admin_logout') }}">Logout</a>
+
+</body>
+</html>

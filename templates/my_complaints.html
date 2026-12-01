@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare - My Complaints</title>
+</head>
+<body>
+
+    <h1>HostelCare</h1>
+    <h2>My Complaints</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+    <hr>
+
+    {% if complaints %}
+
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Tracking ID</th>
+                <th>Category</th>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Submitted On</th>
+                <th>History</th>
+                <th>Feedback</th>
+            </tr>
+
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint.tracking_code }}</td>
+                <td>{{ complaint.category_name }}</td>
+                <td>{{ complaint.title }}</td>
+                <td>{{ complaint.priority }}</td>
+                <td>{{ complaint.status }}</td>
+                <td>{{ complaint.created_at }}</td>
+
+                <td>
+                    <a href="{{ url_for('complaint_history', complaint_id=complaint.complaint_id) }}">
+                        View History
+                    </a>
+                </td>
+
+                <td>
+                    {% if complaint.status == 'Resolved' %}
+                        <a href="{{ url_for('submit_feedback', complaint_id=complaint.complaint_id) }}">
+                            Submit Feedback
+                        </a>
+                    {% else %}
+                        Not Available
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p>You have not submitted any complaints yet.</p>
+
+    {% endif %}
+
+</body>
+</html>
