@@ -25,4 +25,3 @@ DB_CONFIG = {
     "ssl_verify_cert": True
 }
 
-print("DB_USER VALUE:", repr(DB_CONFIG["user"]))
