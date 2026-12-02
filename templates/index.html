@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,8 +23,8 @@
                 <a href="#about">About</a>
             </nav>
 
-            <a href="{{ url_for('login') }}" class="nav-btn">
-                Student Login
+            <a href="#login-portals" class="nav-btn">
+                Login Portal
             </a>
 
         </div>
@@ -55,7 +54,7 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="{{ url_for('login') }}" class="primary-btn">
+                    <a href="#login-portals" class="primary-btn">
                         Get Started →
                     </a>
 
@@ -96,6 +95,68 @@
                         <h4>Share Feedback</h4>
                         <small>Help improve hostel services</small>
                     </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN PORTALS SECTION -->
+    <section class="features" id="login-portals">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span>LOGIN PORTALS</span>
+                <h2>Choose Your Login Portal</h2>
+                <p>Select your role to continue to HostelCare.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Student Portal</h3>
+                    <p>
+                        Submit complaints, track their status
+                        and share feedback.
+                    </p>
+
+
+                    <a href="{{ url_for('login') }}" class="primary-btn">
+                        Student Login →
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Admin Portal</h3>
+                    <p>
+                        Manage students, staff, complaints
+                        and feedback.
+                    </p>
+
+
+                    <a href="{{ url_for('admin_login') }}" class="primary-btn">
+                        Admin Login →
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🔧</div>
+                    <h3>Staff Portal</h3>
+                    <p>
+                        View assigned complaints and
+                        update their status.
+                    </p>
+
+
+                    <a href="{{ url_for('staff_login') }}" class="primary-btn">
+                        Staff Login →
+                    </a>
                 </div>
 
             </div>

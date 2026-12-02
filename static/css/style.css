@@ -3077,3 +3077,18 @@ body {
     color: #991b1b;
     border: 1px solid #fecaca;
 }
+
+/* LOGIN PORTAL BUTTON ALIGNMENT */
+#login-portals .feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#login-portals .feature-card p {
+    min-height: 55px;
+}
+
+#login-portals .feature-card .primary-btn {
+    margin-top: 9px;
+}
