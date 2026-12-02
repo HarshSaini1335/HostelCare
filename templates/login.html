@@ -26,10 +26,18 @@
             <h1>Welcome Back!</h1>
             <p class="login-subtitle">Login to your student account</p>
 
-            {% if message %}
-                <div class="login-message">{{ message }}</div>
-            {% endif %}
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="login-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
+            <!-- Student Login Form -->
             <form method="POST" action="{{ url_for('login') }}">
 
                 <div class="form-group">
