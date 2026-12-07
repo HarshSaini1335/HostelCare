@@ -1,0 +1,6 @@
+Test Case,Complaint,NB Category,DT Category,RF Category,Category Agreement,NB Priority,DT Priority,RF Priority,Priority Agreement
+1,Hostel mein paani nahi aa raha hai,Water Supply,Water Supply,Water Supply,True,Medium,Low,Low,False
+2,Room ki electricity band hai aur fan nahi chal raha,Electricity,Electricity,Electricity,True,High,High,High,True
+3,Room ki safai nahi hui hai aur dust jama hai,Room Cleaning,Room Cleaning,Room Cleaning,True,Low,Medium,Low,False
+4,Hostel ka Wi-Fi internet kaam nahi kar raha,Wi-Fi / Internet,Wi-Fi / Internet,Wi-Fi / Internet,True,Medium,Low,Low,False
+5,Bathroom ka pipe leak ho raha hai,Plumbing,Plumbing,Plumbing,True,Medium,Medium,Medium,True

@@ -12,6 +12,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 from flask_bcrypt import Bcrypt
 from config import SECRET_KEY
 from database.db import get_db_connection
+from ai.prediction.flask_predictor import predict_complaint
 
 app = Flask(__name__)
 
@@ -1278,6 +1279,76 @@ def assign_complaint(complaint_id):
 
     return redirect(url_for('admin_complaints'))
 
+
+# AI DASHBOARD
+@app.route('/ai-dashboard', methods=['GET', 'POST'])
+def ai_dashboard():
+
+    import csv
+    import os
+
+    if 'admin_id' not in session:
+        return redirect(url_for('admin_login'))
+
+    prediction = None
+    complaint_text = ""
+
+    # Load cross-validation results
+    def load_metrics(filename):
+
+        file_path = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            'ai',
+            'models_expanded',
+            filename
+        )
+
+        results = []
+
+        try:
+            with open(file_path, 'r', newline='', encoding='utf-8-sig') as file:
+                reader = csv.DictReader(file)
+
+                for row in reader:
+                    row['model_name'] = row['Model'].replace(
+                        '_', ' '
+                    ).title()
+
+                    results.append(row)
+
+        except FileNotFoundError:
+            print("METRICS FILE NOT FOUND:", file_path)
+
+        except Exception as error:
+            print("METRICS LOAD ERROR:", error)
+
+        return results
+
+    category_metrics = load_metrics('category_cross_validation.csv')
+    priority_metrics = load_metrics('priority_cross_validation.csv')
+
+    if request.method == 'POST':
+
+        complaint_text = request.form.get('complaint', '').strip()
+
+        if not complaint_text:
+            flash("Please enter a complaint.", "error")
+
+        else:
+            try:
+                prediction = predict_complaint(complaint_text)
+
+            except Exception as error:
+                print("AI PREDICTION ERROR:", error)
+                flash("Unable to generate prediction.", "error")
+
+    return render_template(
+        'ai_dashboard.html',
+        prediction=prediction,
+        complaint_text=complaint_text,
+        category_metrics=category_metrics,
+        priority_metrics=priority_metrics
+    )
 
 # RUN APPLICATION
 if __name__ == '__main__':

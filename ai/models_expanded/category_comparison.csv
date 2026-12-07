@@ -1,0 +1,4 @@
+Model,Accuracy,Precision,Recall,F1 Score
+naive_bayes,88.57,89.68,87.78,87.71
+decision_tree,80.0,83.83,80.56,76.34
+random_forest,85.71,89.29,86.11,84.98

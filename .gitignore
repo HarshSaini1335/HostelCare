@@ -2,3 +2,12 @@
 venv/
 __pycache__/
 *.pyc
+# AI backup files
+ai_backup/
+*_backup*
+
+# Python cache
+
+# AI backup files
+ai/**/*backup*
+ai/**/__pycache__/

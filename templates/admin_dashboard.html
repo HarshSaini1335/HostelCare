@@ -1,13 +1,15 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>HostelCare - Admin Dashboard</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body class="admin-page">
@@ -15,88 +17,154 @@
     <!-- NAVBAR -->
     <header class="admin-navbar">
         <div class="container admin-nav-content">
-            <a href="/" class="logo">Hostel<span>Care</span></a>
+
+            <a href="/" class="logo">
+                Hostel<span>Care</span>
+            </a>
 
             <div class="admin-nav-right">
                 <span>Administrator</span>
-                <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+
+                <a href="{{ url_for('admin_logout') }}"
+                   class="logout-btn">
+                    Logout
+                </a>
             </div>
+
         </div>
     </header>
 
     <main class="container admin-main">
 
+        <!-- WELCOME -->
         <div class="admin-welcome">
             <div>
                 <span class="admin-label">ADMIN PANEL</span>
+
                 <h1>Admin Dashboard</h1>
-                <p>Manage complaints, staff and student feedback.</p>
+
+                <p>
+                    Manage complaints, staff and student feedback.
+                </p>
             </div>
         </div>
 
         <!-- STATISTICS -->
         <section class="stats-grid">
 
+            <!-- TOTAL COMPLAINTS -->
             <div class="stat-card">
                 <div class="stat-icon">📋</div>
+
                 <p>Total Complaints</p>
+
                 <h2>{{ total_complaints }}</h2>
             </div>
 
+            <!-- PENDING COMPLAINTS -->
             <div class="stat-card">
                 <div class="stat-icon">⏳</div>
+
                 <p>Pending Complaints</p>
+
                 <h2>{{ pending_complaints }}</h2>
             </div>
 
+            <!-- IN PROGRESS -->
             <div class="stat-card">
                 <div class="stat-icon">🔄</div>
+
                 <p>In Progress</p>
+
                 <h2>{{ in_progress_complaints }}</h2>
             </div>
 
+            <!-- RESOLVED COMPLAINTS -->
             <div class="stat-card">
                 <div class="stat-icon">✅</div>
+
                 <p>Resolved Complaints</p>
+
                 <h2>{{ resolved_complaints }}</h2>
             </div>
 
         </section>
 
-        <!-- MANAGEMENT -->
+        <!-- MANAGEMENT CENTER -->
         <section class="management-section">
 
             <div class="dashboard-heading">
                 <h2>Management Center</h2>
-                <p>Choose an option to manage your hostel system.</p>
+
+                <p>
+                    Choose an option to manage your hostel system.
+                </p>
             </div>
 
             <div class="management-grid">
 
+                <!-- AI & MACHINE LEARNING -->
                 <div class="management-card">
-                    <div class="management-icon">📋</div>
-                    <h3>Complaint Management</h3>
-                    <p>View student complaints and manage their status.</p>
-                    <a href="{{ url_for('admin_complaints') }}" class="management-btn">
-                        View All Complaints →
+                    <div class="management-icon">🤖</div>
+
+                    <h3>AI & Machine Learning Center</h3>
+
+                    <p>
+                        Predict complaint categories and priorities
+                        using six trained ML models.
+                    </p>
+
+                    <a href="{{ url_for('ai_dashboard') }}"
+                       class="management-btn">
+                        Open AI Dashboard &rarr;
                     </a>
                 </div>
 
+                <!-- COMPLAINT MANAGEMENT -->
+                <div class="management-card">
+                    <div class="management-icon">📝</div>
+
+                    <h3>Complaint Management</h3>
+
+                    <p>
+                        View student complaints and manage their status.
+                    </p>
+
+                    <a href="{{ url_for('admin_complaints') }}"
+                       class="management-btn">
+                        View All Complaints &rarr;
+                    </a>
+                </div>
+
+                <!-- FEEDBACK MANAGEMENT -->
                 <div class="management-card">
                     <div class="management-icon">💬</div>
+
                     <h3>Feedback Management</h3>
-                    <p>Read and review feedback submitted by students.</p>
-                    <a href="{{ url_for('admin_feedback') }}" class="management-btn">
-                        View Feedback →
+
+                    <p>
+                        Read and review feedback submitted by students.
+                    </p>
+
+                    <a href="{{ url_for('admin_feedback') }}"
+                       class="management-btn">
+                        View Feedback &rarr;
                     </a>
                 </div>
 
+                <!-- STAFF MANAGEMENT -->
                 <div class="management-card">
                     <div class="management-icon">👥</div>
+
                     <h3>Staff Management</h3>
-                    <p>Create and manage staff accounts for your hostel.</p>
-                    <a href="{{ url_for('create_staff') }}" class="management-btn">
-                        Create Staff Account →
+
+                    <p>
+                        Create and manage staff accounts for your hostel.
+                    </p>
+
+                    <a href="{{ url_for('create_staff') }}"
+                       class="management-btn">
+                        Create Staff Account &rarr;
                     </a>
                 </div>
 
@@ -106,8 +174,9 @@
 
     </main>
 
+    <!-- FOOTER -->
     <footer class="admin-footer">
-        © 2026 HostelCare. All Rights Reserved.
+        &copy; 2026 HostelCare. All Rights Reserved.
     </footer>
 
 </body>

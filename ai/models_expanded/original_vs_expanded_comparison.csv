@@ -1,0 +1,25 @@
+Model,Accuracy,Precision,Recall,F1 Score,Dataset,Task,Evaluation
+Naive Bayes,50.0,50.0,50.0,47.22,Original (48 records),Category,Train-Test
+Decision Tree,33.33,24.6,33.33,27.04,Original (48 records),Category,Train-Test
+Random Forest,58.33,42.78,58.33,47.86,Original (48 records),Category,Train-Test
+Naive Bayes,50.0,34.29,50.0,40.4,Original (48 records),Priority,Train-Test
+Decision Tree,16.67,25.0,16.67,19.44,Original (48 records),Priority,Train-Test
+Random Forest,33.33,27.78,33.33,30.0,Original (48 records),Priority,Train-Test
+naive_bayes,59.26,57.54,57.5,55.82,Expanded (105 records),Category,Train-Test
+decision_tree,55.56,42.73,56.67,47.04,Expanded (105 records),Category,Train-Test
+random_forest,62.96,60.08,62.5,58.8,Expanded (105 records),Category,Train-Test
+naive_bayes,44.44,42.93,38.64,32.93,Expanded (105 records),Priority,Train-Test
+decision_tree,33.33,41.67,32.95,34.07,Expanded (105 records),Priority,Train-Test
+random_forest,37.04,34.36,33.71,31.62,Expanded (105 records),Priority,Train-Test
+Naive Bayes,47.92,39.93,47.92,41.81,Original (48 records),Category,4-Fold CV
+Decision Tree,29.17,34.03,29.17,30.42,Original (48 records),Category,4-Fold CV
+Random Forest,47.92,42.01,47.92,43.61,Original (48 records),Category,4-Fold CV
+Naive Bayes,43.75,36.07,43.47,38.76,Original (48 records),Priority,4-Fold CV
+Decision Tree,29.17,36.83,29.72,26.85,Original (48 records),Priority,4-Fold CV
+Random Forest,33.33,37.73,34.17,33.45,Original (48 records),Priority,4-Fold CV
+naive_bayes,62.82,69.48,63.33,62.65,Expanded (105 records),Category,4-Fold CV
+decision_tree,52.39,54.18,52.5,51.69,Expanded (105 records),Category,4-Fold CV
+random_forest,67.49,69.09,67.5,66.07,Expanded (105 records),Category,4-Fold CV
+naive_bayes,44.8,46.8,41.57,40.2,Expanded (105 records),Priority,4-Fold CV
+decision_tree,41.92,43.22,40.78,39.15,Expanded (105 records),Priority,4-Fold CV
+random_forest,46.72,49.31,43.74,40.67,Expanded (105 records),Priority,4-Fold CV
